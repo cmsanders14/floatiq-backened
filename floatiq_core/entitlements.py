@@ -15,7 +15,7 @@ TIER_CONFIG = {
         "discipline_level": "basic_calculator",
     },
     "premium_scanner": {
-        "display_name": "FloatIQ Pro",
+        "display_name": "FloatIQ Plus",
         "price_monthly": 19.99,
         "max_charts": 4,
         "pattern_result_limit": 10,
@@ -28,7 +28,7 @@ TIER_CONFIG = {
         "discipline_level": "coach",
     },
     "autonomous_bot": {
-        "display_name": "FloatIQ Elite",
+        "display_name": "FloatIQ Pro",
         "price_monthly": 39.99,
         "max_charts": 6,
         "pattern_result_limit": 10,

@@ -16,8 +16,8 @@ but hiding a widget in FlutterFlow is not considered security.
 | Tier | Price | Charts | Setup results | Win rates | Alerts and orders |
 | --- | ---: | ---: | ---: | --- | --- |
 | Free | $0 | 2 | 3 | One selected result per chart per UTC day | Position calculator |
-| FloatIQ Pro | $19.99/month | 4 | 10 | All returned results | Trade alerts, Supernova Radar, and Discipline Coach |
-| FloatIQ Elite | $39.99/month | 6 | 10 | All returned results | Supernova customization, custom alerts, bracket preview, and user-controlled locked mode |
+| FloatIQ Plus | $19.99/month | 4 | 10 | All returned results | Trade alerts, Supernova Radar, and Discipline Coach |
+| FloatIQ Pro | $39.99/month | 6 | 10 | All returned results | Supernova customization, custom alerts, bracket preview, and user-controlled locked mode |
 
 Use `GET /api/subscription-entitlements` to populate plan cards and determine the signed-in
 user's current limits. A Free user supplies `chart_slot` and `reveal_pattern_key` when choosing
@@ -164,24 +164,24 @@ claiming that no chart patterns exist.
 - `GET /api/notifications` (authenticated in-app inbox)
 - `POST /api/notifications/{notification_id}/read` (ownership checked by verified token)
 - `GET /api/setup-search`
-- `POST /api/tools/large-trade-score` (Pro or Elite; provisional scoring pending live-feed calibration)
+- `POST /api/tools/large-trade-score` (Plus or Pro; provisional scoring pending live-feed calibration)
 - `GET /api/tools/compounding-scenario` (educational paper-challenge math)
 - `POST /api/research/analog-search` (hidden experimental historical-company comparison)
 - `GET /api/scanners/premade-3pct-scalp`
-- `GET /api/scanners/supernova-radar` (default Pro/Elite preset; returns no simulated candidates)
-- `POST /api/tools/supernova-score` (transparent Pro/Elite scoring for supplied metrics)
+- `GET /api/scanners/supernova-radar` (default Plus/Pro preset; returns no simulated candidates)
+- `POST /api/tools/supernova-score` (transparent Plus/Pro scoring for supplied metrics)
 - `GET /api/scanners/session-opportunities` (session/freshness-aware paid scanner; live feed disabled by default)
 - `POST /api/tools/session-opportunity-score` (transparent scoring for caller-supplied session metrics)
-- `GET /api/scanners/supernova-settings` (Elite saved alert thresholds)
-- `PUT /api/scanners/supernova-settings` (Elite saved alert thresholds)
+- `GET /api/scanners/supernova-settings` (Pro saved alert thresholds)
+- `PUT /api/scanners/supernova-settings` (Pro saved alert thresholds)
 - `GET /api/calculate-position`
 - `GET /api/market-movers`
-- `GET /api/market-alerts` (Pro or Elite and authentication required)
-- `GET /api/alert-rules` (Elite and authentication required)
-- `POST /api/alert-rules` (Elite and authentication required)
-- `POST /api/orders/bracket-preview` (Elite and authentication required; never submits an order)
-- `GET /api/discipline/settings` (Pro or Elite)
-- `PUT /api/discipline/settings` (Pro or Elite; locked mode is Elite-only)
+- `GET /api/market-alerts` (Plus or Pro and authentication required)
+- `GET /api/alert-rules` (Pro and authentication required)
+- `POST /api/alert-rules` (Pro and authentication required)
+- `POST /api/orders/bracket-preview` (Pro and authentication required; never submits an order)
+- `GET /api/discipline/settings` (Plus or Pro)
+- `PUT /api/discipline/settings` (Plus or Pro; locked mode is Pro-only)
 - `POST /api/discipline/evaluate-order` (compares an order with user-authored rules)
 - `POST /api/discipline/review-trade` (scores process separately from outcome)
 - `GET /api/discipline/reviews`
@@ -190,7 +190,7 @@ claiming that no chart patterns exist.
 - `GET /api/legal/acceptances`
 - `GET /api/user-journal-summary` (authentication required)
 - `GET /api/user-morning-brief` (authentication required)
-- `POST /api/execute-autonomous-token` (Elite and authentication required; live submission remains disabled)
+- `POST /api/execute-autonomous-token` (Pro and authentication required; live submission remains disabled)
 
 ## Supabase migration
 
@@ -210,7 +210,7 @@ when an authoritative public filing separately verifies that purchase.
 Run `migrations/002_market_analog_profiles.sql` to add the precomputed feature profiles used by
 the experimental analog search. Keep `ANALOG_SEARCH_ENABLED=false` in production until reference
 eras are curated, the market universe has been populated, and result quality has been reviewed.
-When enabled, the endpoint currently requires the Elite tier internally; that mapping can be
+When enabled, the endpoint currently requires the Pro tier internally; that mapping can be
 changed before launch without rewriting the comparison engine.
 
 Run `migrations/003_discipline_coach.sql` to add Discipline Coach settings, evaluation history,
